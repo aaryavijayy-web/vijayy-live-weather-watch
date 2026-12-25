@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+    <Scene backgroundColor="#101820">
+
+        <Condition>
+            <Expressions>
+                <Expression name="rain">
+                    [WEATHER.CONDITION] == 6
+                </Expression>
+                <Expression name="sun">
+                    [WEATHER.CONDITION] == 8
+                </Expression>
+                <Expression name="cloud">
+                    [WEATHER.CONDITION] == 2
+                </Expression>
+            </Expressions>
+
+            <Compare expression="rain">
+                <PartDraw x="0" y="0" width="450" height="450">
+                    <Rectangle x="0" y="0" width="450" height="450">
+                        <Fill color="#254467"/>
+                    </Rectangle>
+                </PartDraw>
+            </Compare>
+
+            <Compare expression="sun">
+                <PartDraw x="0" y="0" width="450" height="450">
+                    <Rectangle x="0" y="0" width="450" height="450">
+                        <Fill color="#087FC4"/>
+                    </Rectangle>
+                </PartDraw>
+            </Compare>
+
+            <Compare expression="cloud">
+                <PartDraw x="0" y="0" width="450" height="450">
+                    <Rectangle x="0" y="0" width="450" height="450">
+                        <Fill color="#526C82"/>
+                    </Rectangle>
+                </PartDraw>
+            </Compare>
+        </Condition>
+
+        <DigitalClock x="55" y="120" width="340" height="100">
+            <TimeText x="0" y="0" width="340" height="100"
+                format="HH:mm">
+                <Font family="SYNC_TO_DEVICE"
+                    size="78" color="#FFFFFF"/>
+            </TimeText>
+        </DigitalClock>
+
+        <PartText x="50" y="225" width="350" height="45">
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE"
+                    size="30" color="#FFFFFF">
+                    <Template>%s</Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <Condition>
+            <Expressions>
+                <Expression name="available">
+                    [WEATHER.IS_AVAILABLE]
+                </Expression>
+            </Expressions>
+            <Compare expression="available">
+                <PartText x="65" y="275" width="320" height="65">
+                    <Text align="CENTER">
+                        <Font family="SYNC_TO_DEVICE"
+                            size="36" color="#FFFFFF">
+                            <Template>%s</Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Compare>
+        </Condition>
+
+    </Scene>
+</WatchFace>
